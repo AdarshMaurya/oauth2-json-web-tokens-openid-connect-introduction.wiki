@@ -56,7 +56,7 @@ So **OAuth2 is about requesting so called access tokens from an authorization se
 
 OpenID Connect is, it solves a different problem, and it's about authentication. So, the idea is that maybe this, this application doesn't need to talk to a back-end service. 
 ```
-                Authorisation Server
+                Authentication Server
       
                       /\
                     /    \
