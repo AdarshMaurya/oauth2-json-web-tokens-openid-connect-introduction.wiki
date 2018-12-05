@@ -1,4 +1,5 @@
 ### Overview
+
 The first module, I want to give you a quick overview. Where these technologies are actually used and how they build what I call the new security stack for modern applications.
 
 ### Enterprise Security
@@ -9,9 +10,9 @@ You could assign people to `roles` and `query information` about the user. And i
 
 It  became more of a problem once we went into the scenarios of like business to business federation for example. So `Kerberos` and `LDAP` are clearly protocols which are, which work really well in the intranet, but don't work at all across intranets. 
 
-So, there were a number of newer protocols that we use to connect outside resources either that our internal employees could do single sign on, for example, to external websites. Or that external process or services yeah could could talk to our internal services. And that was the whole era of the WS staff specifications like WS security, WS trust, WS federation. Or the `SAML protocol` or the `SAML` token type. 
+So, there were a number of newer protocols that we use to connect outside resources either that our internal employees could do single sign on, for example, to external websites. Or that external process or services yeah could could talk to our internal services. And that was the whole era of the WS specifications like WS security, WS trust, WS federation. Or the `Security Assertion Markup Language` -`SAML protocol` or the `SAML token` type. 
 
-Obviously this was all around XML and SOAP. And we could make these things work business to business, because in business scenarios both ends of the environment are typically tightly controlled, and with a certain amount of negotiations they could work together.
+Obviously this was all around XML and SOAP(Simple Object Access Protocol). And we could make these things work business to business, because in business scenarios both ends of the environment are typically tightly controlled, and with a certain amount of negotiations they could work together.
 
 ### The Mobile Revolution
 
