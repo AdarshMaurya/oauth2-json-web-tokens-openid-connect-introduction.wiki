@@ -50,12 +50,115 @@ So, in other words, how can the resource owner give the client a key to access t
 
 ### The Players
 
-The OAuth 2 players, so when we look at the protocol are really four players here. One is the resource owner, obviously that's the human. And that owns the resource on a resource server. Then we also have a thing called the Authorization Server, and that is the piece of software which can issue these limited keys, the valet-parking keys, and we have the clients. So, clients in, in these newer architectures come in, in in more shapes and forms as we might be used to them. So, there are typically the so called trusted clients and the idea of a trusted client is that they are built by the same party that also builds the resource server and the authorization server. Think of standard or classic enterprise software. But there mi, might be also no partially trusted clients where a third party builds the client, meaning that you might not have the same amount of control over the you know, the, the quality process of the software, for example. Then there are other things called the, the confidential and public clients. So public clients are typically it's client software which runs on client devices, yeah. For something like a mobile phone or a tablet or even a laptop and confidential clients are typically clients which are implemented as server side software where you have much more control over the security. So the resource owner uses some sort of client to access the, the resource on his behalf. Now, to be able to access that resource it needs to have a key, or an access key, now an access token. Think of the, the car. Now, since we don't want to give that, that client our master key we can use this authorization server component in OAuth2 to give us limited access keys or like the valet parking key. So, the way this works is that we are using what they call the OAuth Flow to talk to the authorization server, we allow access to the client for our resource. And then the authorization server keeps gifted. Gives that client a limited access key, and with that key the client can access our resource. That sounds very complicated and the first time you'll, you'll read up on the spec or on the protocol, it is complicated but believe me it, it gets easier quite quickly. So, Interesting here is what trusts So, by default, resource server and authorization server, they belong together, okay, so that the authorization server knows about the resources that you want to protect. And on the other on the other side, the resource server knows the, the, the, or knows how to validate the limited access keys, the access tokens, coming from the authorization server. So there, that's a very tight coupling between the resource server and the authorization server. Obviously the resource owner and the resource server have a trust relationship with each other. Since the resource owner uses the services of that resource server. And you see that by default, the client is not necessarily part of any trust zone, yeah? You can make him part of a trust zone. For example, in the trusted client scenario. But you don't have to. So you can always treat the client, if you want to, as partially trusted. And that's, I guess, the, the big thing that makes the, that does OAuth differently to the enterprise protocols like, you know, WS-Trust for example, where the client was implicitly always a trusted client.
+The OAuth 2 players, so when we look at the protocol are really four players here. 
+```
+1. Clients(Trusted/Untrusted, Confidential/Public) - 
+
+2. Authorisation Server - It issues limited access key - Valet Parking keys
+
+3. Resource Owner - "owns" a resource in the Resource Server
+
+4. Resource Server - "trusts" Authorisation server
+
+```
+One is the resource owner, obviously that's the human. And that owns the resource on a resource server. 
+
+Then we also have a thing called the Authorization Server, and that is the piece of software which can issue these limited keys, the valet-parking keys, 
+
+And we have the clients. So, clients in these newer architectures come in more shapes and forms as we might be used to them. So, there are typically the so called trusted clients and the idea of a trusted client is that they are built by the same party that also builds the resource server and the authorization server. Think of standard or classic enterprise software. But there might be also no partially trusted clients where a third party builds the client, meaning that you might not have the same amount of control over the you know, the, the quality process of the software, for example. Then there are other things called the confidential and public clients. 
+
+So public clients are typically it's client software which runs on client devices. 
+
+For example like a mobile phone or a tablet or even a laptop and confidential clients are typically clients which are implemented as server side software where you have much more control over the security. 
+
+So the `resource owner` uses some sort of `client` to access the, the resource on his behalf. Now, to be able to access that resource it needs to have a key, or an access key, now an access token. Think of the, the car. 
+
+Now, since we don't want to give that, that client our master key we can use this authorization server component in OAuth2 to give us limited access keys or like the valet parking key. 
+
+So, the way this works is that we are using what they call the OAuth Flow to talk to the authorization server, we allow access to the client for our resource. And then the authorization server gives that client a limited access key, and with that key the client can access our resource. 
+
+That sounds very complicated and the first time you'll, you'll read up on the spec or on the protocol, it is complicated but believe me it, it gets easier quite quickly. 
+
+So, Interesting here is what trusts. So, by default, resource server and authorization server, they belong together, okay, so that the authorization server knows about the resources that you want to protect. And on the other side, the resource server knows how to validate the limited access keys, the access tokens, coming from the authorization server. 
+
+So there, that's a very tight coupling between the resource server and the authorization server. Obviously the `resource owner` and the `resource server` have a trust relationship with each other. Since the resource owner uses the services of that resource server. 
+
+And you see that by default, the client is not necessarily part of any trust zone, yeah? You can make him part of a trust zone. For example, in the trusted client scenario. But you don't have to. So you can always treat the client, if you want to, as partially trusted. And that's, I guess, the big thing that makes the, that does OAuth differently to the enterprise protocols like, you know, WS-Trust for example, where the client was implicitly always a trusted client.
 
 ### OAuth2 Flows
 
-Since OAuth is supposed to work with many different types of clients, there are so called flows which describe how a client together with the resource owner can access tokens from the authorization server. And I guess the most classic one is called the authorization code flow, which is built from an applications and of, of, for classical server ran that, that applications. For the more native or user agent based scenarios, there's a thing called the implicit flow. Now I, I call these two flows with user indirection, and that basically mean that there must be a human involved at some point that basically allows, explicitly allows access for the client to the resource. And we'll see in the next module, in much more detail how it works. And there are two more flows, I call them no user interaction because basically um, there is no separate authorization stage in the sense of that a human must give consent to some resource access, and that is called resource owner password credential flow, which basically means that, that is what comes closest to enterprise style of software with w trust, where the. Where the client application itself collects the credentials of the user, the master key, where there is no limited access key involved here and can use that to access the resource. And the last flow is called Client Credential Flow and that is reallyfor client to service communication so there is no resource owner involved at all. So you can see the results on a password flow use the resource owner credentials to get access to a resource, whereas in the client credential flow, we use client credentials. So also applications can be forced to authenticate in OAuth. Again, we'll have a look at all these flows in much more detail in the next module. But just to give you an overview. There are four flows involved here and they are made for different scenarios for applications.
+```
+                  OAuth2 Flows-
+                With User Interaction
+
+*  Authorisation Code Flow
+ - Web application clients
+   1. Request Authorisation
+   2. Request token
+   3. Access resource
+
+* Implicit Flow
+- Native/local client
+  1. Request Authorisation & Token
+  2. Access resource
+
+```
+
+Since OAuth is supposed to work with many different types of clients, there are so called flows which describe how a client together with the resource owner can access tokens from the authorization server. 
+
+
+And I guess the most classic one is called the `authorization code flow`, which is built from an applications and of for classical server ran that, that applications. 
+
+For the more native or user agent based scenarios, there's a thing called the implicit flow. 
+
+```
+                     OAuth2 Flows -
+                   No User Interaction
+
+* Resource Owned Password Credential Flow
+ - "Trusted Clients"
+  1. Request token with resource owner credentials
+  2. Access resource
+
+* Client Credential Flow
+ - Client to Service Communication
+  1. Request token with client credentials
+  2. Access resource
+
+```
+
+Now I call these two flows with user interaction, and that basically mean that there must be a human involved at some point that basically allows, explicitly allows access for the client to the resource. 
+
+And we'll see in the next module, in much more detail how it works. 
+
+And there are two more flows, I call them `no user interaction` because basically, there is no separate authorization stage in the sense of that a human must give consent to some resource access, and that is called `resource owner password credential` flow, which basically means that, that is what comes closest to enterprise style of software with WS trust, where the. Where the client application itself collects the credentials of the user, the master key, where there is no limited access key involved here and can use that to access the resource. 
+
+And the last flow is called `Client Credential Flow` and that is really for client to service communication so there is no resource owner involved at all. So you can see the results on a password flow use the resource owner credentials to get access to a resource, whereas in the `client credential flow`, we use client credentials. 
+
+So also applications can be forced to authenticate in OAuth. 
+
+Again, we'll have a look at all these flows in much more detail in the next module. But just to give you an overview. There are four flows involved here and they are made for different scenarios for applications.
 
 ### Summary
 
-First, to summarize that, O-Auth is about delegated authorization, meaning you want to authorize a client. And that's a piece of software to access your resources on your behalf. Okay? So, the piece of software that actually does the resource access is taken into account here, and it's always the combination of resource owner and client that make up the resultant access token. With factoring out the component that does these authorization decision, like which client, with which resource owner, gets access to which you know part of our applications we, we a thing called the authorization server and this makes it much more easier to uh, manage these kind of security interactions when you have multiple clients. So again think of classic enterprise security There was typically one client application talking to the back end but with these app style architectures you might have you know you might have your internet version of that application. You might have a mobile one. You might have something in the app store that talks to a limited set of public end points and so on. So, so, so to make to, make this client management more feasible we have a thing called the authorization server. And as I already mentioned before, the spec is quite new so we are really working with very new technology here, which often means there's a bit of discussion around, certain part of the spec if they make sense or not. And I, I have summarized these discussion points in Appendix A so I can highly recommend going through that after you understood the basic OAuth concepts.
+```
+1. OAuth2 makes it HTTP/JSON friendly to request and transmit token
+ - typically for delegated authorization(access tokens)
+
+2. Takes "multiple client" architectures into account
+ - clients can have varying trust level
+
+3. Since v2 of the spec is quite new, there is currently quite a discussion aboit its pros and cons. See Appendix A.
+```
+
+First, to summarize that, O-Auth is about delegated authorization, meaning you want to authorize a client - And that's a piece of software to access your resources on your behalf. Okay? 
+
+So, the piece of software that actually does the resource access is taken into account here, and it's always the combination of resource owner and client that make up the resultant access token. 
+
+With factoring out the component that does these authorization decision, like which client, with which resource owner, gets access to which you know part of our applications we a thing called the authorization server and this makes it much more easier to manage these kind of security interactions when you have multiple clients. 
+
+So again think of classic enterprise security There was typically one client application talking to the back end but with these app style architectures you might have you know you might have your internet version of that application. You might have a mobile one. 
+
+You might have something in the app store that talks to a limited set of public end points and so on. So to make to, make this client management more feasible we have a thing called the authorization server. 
+
+And as I already mentioned before, the spec is quite new so we are really working with very new technology here, which often means there's a bit of discussion around, certain part of the spec if they make sense or not. And I have summarized these discussion points in Appendix A so I can highly recommend going through that after you understood the basic OAuth concepts.
