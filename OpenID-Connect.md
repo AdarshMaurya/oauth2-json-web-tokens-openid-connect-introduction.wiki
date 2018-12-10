@@ -226,6 +226,7 @@ POST /token                                      |
 
 And when all that security checks have succeeded we get back, the token response. And now, you see here, there's something special. For the access token is the standard OAuth access token, which is basically, which can be used to talk to the user info endpoint. So, nothing special here with regards to OAuth2. Just the refresh token, which gives you longer lived access to the user info endpoint. But, there's a special token now called the Id_token, and that one was missing from from the naive OAuth authentication implementations I showed you earlier. 
 
+```
 Identity-Provider Authorization-Endpoint Token-Endpoint UserInfo-EndPoint
                                             |           
 {                                           |
@@ -245,13 +246,13 @@ So the Id_token is really a token that is meant for the client. So the client th
 ```
 ID_TOKEN
 
-***JWT that contains claims about the authentication event***
+JWT that contains claims about the authentication event
  - Issue(iss)
  - Subject(sub)
  - Audience (aud)
  - Expiration (exp)
 
-***Client must validate the ID token at this point
+Client must validate the ID token at this point
 ```
 
 - Where does the token come from? So, does it come from the OpenID Connect provider I just talked to. 
@@ -288,10 +289,11 @@ So that's OpenID Connect the authorization code flow. There's also an implicit f
 
 And you can see then I deliberately draw these different players into separate boxes, like the identity provider, the authorization endpoint and so on because OpenID allows you to basically separate them. So, like the identity provider could be like an Intranet server whereas the authorization endpoint is accessible for from the Internet or the user info endpoint and so on. Which also allows you, or allows for architectures where the credential database is separate from the profile database, for example. 
 
+
 ```
                          OPENID CONNECT: 3B: UserInfo Request
-
 Identity-Provider Authorization-Endpoint Token-Endpoint UserInfo-EndPoint
+
                                  {                        |
                                   "sub": "248289761001"   |
                                    "name": "johe doe"     |
@@ -299,13 +301,12 @@ Identity-Provider Authorization-Endpoint Token-Endpoint UserInfo-EndPoint
                                   }                       |
                                                           V
                                        User Agent       Client
-
-
 ```
 
 Okay, so, the last, really last step now would be the user info response. And again, this is a standardized format meaning the claims here, sub, name, email, they are, they are specified by OpenID Connect and the idea is that you simply get back a JSON encoded name value pair that includes the profile information.
 
 ### Summary
+
 - OpenID connect standardizes how authentication with OAuth2 works
  - standard scopes and claims
  - token type is JWT
